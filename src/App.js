@@ -4,13 +4,14 @@ import LoadingSpinner from "./components/LoadingSpinner/LoadingSpinner";
 import Footer from "./components/Footer/Footer";
 import "./App.css";
 import AppContext from "./AppContext";
+import usePageReady from "./hooks/usePageReady";
 
 const App = () => {
   const [scrollTop, setScrollTop] = useState(0);
   const [aboutOffsetTop, setAboutOffsetTop] = useState(null);
   const [projectsOffsetTop, setProjectsOffsetTop] = useState(null);
   const [contactOffsetTop, setContactOffsetTop] = useState(null);
-  const [loadingState, setLoadingState] = useState(true);
+  const isPageReady = usePageReady();
 
   const ref = useRef();
 
@@ -37,14 +38,11 @@ const App = () => {
   }, [scrollTop]);
 
   useEffect(() => {
-    const handleLoad = () => setLoadingState(false);
-    window.addEventListener("load", handleLoad);
     // eslint-disable-next-line no-console
     console.log(
       "%c Thanks for checking out out my code. You can find the repository for this page at https://www.github.com/k3vnb/portfolio_cra",
       'color: orange; font-weight: bold; font-size: 18px; font-family: "Courier New", Courier, monospace;'
     );
-    return () => window.removeEventListener("load", handleLoad);
   }, []);
 
   const contextVal = {
@@ -57,7 +55,7 @@ const App = () => {
 
   return (
     <AppContext.Provider value={contextVal}>
-      {loadingState && <LoadingSpinner />}
+      {!isPageReady && <LoadingSpinner />}
       <div className="App" ref={ref}>
         <LandingPage />
         <Footer />
